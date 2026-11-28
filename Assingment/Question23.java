@@ -1,9 +1,9 @@
 import java.util.Scanner;
 
-public class Question24 {
-    static int minimum(int[] values, int index) {
+public class Question23 {
+    static int maximum(int[] values, int index) {
         if (index == values.length - 1) return values[index];
-        return Math.min(values[index], minimum(values, index + 1));
+        return Math.max(values[index], maximum(values, index + 1));
     }
 
     public static void main(String[] args) {
@@ -11,6 +11,6 @@ public class Question24 {
         int n = scanner.nextInt();
         int[] values = new int[n];
         for (int i = 0; i < n; i++) values[i] = scanner.nextInt();
-        System.out.println(minimum(values, 0));
+        System.out.println(maximum(values, 0));
     }
 }
