@@ -1,53 +1,51 @@
-class Node {
-    int data;
-    Node next;
-
-    Node(int data) {
-        this.data = data;
-    }
-}
-
 public class Stack {
-    private Node top;
-    private int count;
+    static class Node {
+        int data;
+        Node next;
 
-    public void push(int data) {
-        pushWithoutMessage(data);
-        System.out.println(data + " inserted");
+        Node(int data) {
+            this.data = data;
+        }
     }
 
-    private void pushWithoutMessage(int data) {
+    Node top;
+    int count;
+
+    void push(int data) {
         Node node = new Node(data);
         node.next = top;
         top = node;
         count++;
     }
 
-    public Integer pop() {
-        if (isEmpty()) {
+    Integer pop() {
+        if (top == null) {
             System.out.println("Stack Underflow");
             return null;
         }
 
-        int data = top.data;
+        int value = top.data;
         top = top.next;
         count--;
-        return data;
+        return value;
     }
 
-    public Integer peek() {
-        return isEmpty() ? null : top.data;
+    Integer peek() {
+        if (top == null) {
+            return null;
+        }
+        return top.data;
     }
 
-    public boolean isEmpty() {
+    boolean isEmpty() {
         return top == null;
     }
 
-    public int size() {
+    int size() {
         return count;
     }
 
-    public void display() {
+    void display() {
         if (isEmpty()) {
             System.out.println("Stack is empty");
             return;
@@ -55,54 +53,51 @@ public class Stack {
 
         Node current = top;
         while (current != null) {
-            System.out.print(current.data);
+            System.out.print(current.data + " ");
             current = current.next;
-            if (current != null) {
-                System.out.print(" -> ");
-            }
         }
         System.out.println();
     }
 
-    public static String reverseString(String value) {
-        Stack characters = new Stack();
-        for (int index = 0; index < value.length(); index++) {
-            characters.pushWithoutMessage(value.charAt(index));
+    static String reverseString(String text) {
+        Stack stack = new Stack();
+        for (int i = 0; i < text.length(); i++) {
+            stack.push(text.charAt(i));
         }
 
-        StringBuilder reversed = new StringBuilder();
-        while (!characters.isEmpty()) {
-            reversed.append((char) characters.pop().intValue());
+        String answer = "";
+        while (!stack.isEmpty()) {
+            answer += (char) stack.pop().intValue();
         }
-        return reversed.toString();
+        return answer;
     }
 
-    public static boolean isPalindrome(String value) {
-        Stack characters = new Stack();
-        for (int index = 0; index < value.length(); index++) {
-            characters.pushWithoutMessage(value.charAt(index));
+    static boolean isPalindrome(String text) {
+        Stack stack = new Stack();
+        for (int i = 0; i < text.length(); i++) {
+            stack.push(text.charAt(i));
         }
 
-        for (int index = 0; index < value.length(); index++) {
-            if (value.charAt(index) != characters.pop()) {
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) != stack.pop()) {
                 return false;
             }
         }
         return true;
     }
 
-    public Stack reversed() {
-        Stack reversedStack = new Stack();
+    Stack reverseStack() {
+        Stack answer = new Stack();
         Node current = top;
         while (current != null) {
-            reversedStack.pushWithoutMessage(current.data);
+            answer.push(current.data);
             current = current.next;
         }
-        return reversedStack;
+        return answer;
     }
 
-    public Integer middle() {
-        if (isEmpty()) {
+    Integer middle() {
+        if (top == null) {
             return null;
         }
 
@@ -121,25 +116,18 @@ public class Stack {
         stack.push(20);
         stack.push(30);
         stack.display();
-        System.out.println("peek(): " + stack.peek());
-        System.out.println(stack.pop() + " removed");
+        System.out.println("Peek: " + stack.peek());
+        System.out.println("Popped: " + stack.pop());
         stack.display();
-        System.out.println("size(): " + stack.size());
-        System.out.println("isEmpty(): " + stack.isEmpty());
-        System.out.println(stack.pop() + " removed");
-        System.out.println(stack.pop() + " removed");
-        System.out.println("isEmpty(): " + stack.isEmpty());
-        stack.pop();
+        System.out.println("Size: " + stack.size());
+        System.out.println("Is Empty: " + stack.isEmpty());
 
-        System.out.println("Reverse string: " + reverseString("stack"));
-        System.out.println("Is level a palindrome? " + isPalindrome("level"));
+        System.out.println("Reverse of hello: " + reverseString("hello"));
+        System.out.println("Is level a palindrome: " + isPalindrome("level"));
 
-        Stack challengeStack = new Stack();
-        challengeStack.push(1);
-        challengeStack.push(2);
-        challengeStack.push(3);
+        Stack reversed = stack.reverseStack();
         System.out.print("Reversed stack: ");
-        challengeStack.reversed().display();
-        System.out.println("Middle element: " + challengeStack.middle());
+        reversed.display();
+        System.out.println("Middle element: " + stack.middle());
     }
 }
